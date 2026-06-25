@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Photo Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        /* Khung hiển thị ảnh lớn */
+        #gallery-display {
+            width: 80%;
+            max-width: 600px;
+            height: 400px;
+            margin: 20px auto;
+            border: 5px solid #333;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #fff;
+            text-shadow: 2px 2px 4px #000;
+            font-weight: bold;
+            transition: background-image 0.3s ease;
+        }
+
+        /* Lưới chứa các ảnh nhỏ (thumbnails) */
+        .thumbnail-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        /* Trạng thái khi di chuột hoặc dùng phím Tab focus vào ảnh */
+        .thumbnail:hover, .thumbnail:focus {
+            transform: scale(1.1);
+            border-color: #007bff;
+            outline: none; /* Xóa outline mặc định để dùng border tùy chỉnh hợp chuẩn accessibility */
+        }
+    </style>
+</head>
+<body onload="initializeGallery()">
+
+    <h1>Thư viện ảnh tương tác</h1>
+    <p>Di chuột hoặc dùng phím <strong>Tab</strong> để điều hướng qua các bức ảnh.</p>
+
+    <!-- Khung hiển thị lớn (Yêu cầu 1) -->
+    <div id="gallery-display">Hover hoặc Focus vào một bức ảnh bên dưới</div>
+
+    <!-- Danh sách 6 ảnh nhỏ có đầy đủ alt text (Yêu cầu 2) -->
+    <div class="thumbnail-container">
+        <img class="thumbnail" src="https://picsum.photos/id/10/600/400" alt="Cây đại thụ ven hồ lúc bình minh" onmouseover="previewImage(this)" onmouseleave="resetGallery()" onfocus="previewImage(this)" onblur="resetGallery()">
+        <img class="thumbnail" src="https://picsum.photos/id/16/600/400" alt="Bờ biển đá sóng vỗ tung bọt trắng" onmouseover="previewImage(this)" onmouseleave="resetGallery()" onfocus="previewImage(this)" onblur="resetGallery()">
+        <img class="thumbnail" src="https://picsum.photos/id/28/600/400" alt="Rừng thông xanh ngát trải dài" onmouseover="previewImage(this)" onmouseleave="resetGallery()" onfocus="previewImage(this)" onblur="resetGallery()">
+        <img class="thumbnail" src="https://picsum.photos/id/48/600/400" alt="Boong tàu gỗ hướng ra biển khơi" onmouseover="previewImage(this)" onmouseleave="resetGallery()" onfocus="previewImage(this)" onblur="resetGallery()">
+        <img class="thumbnail" src="https://picsum.photos/id/54/600/400" alt="Phong cảnh núi non mờ sương" onmouseover="previewImage(this)" onmouseleave="resetGallery()" onfocus="previewImage(this)" onblur="resetGallery()">
+        <img class="thumbnail" src="https://picsum.photos/id/76/600/400" alt="Quả cầu thủy tinh trên mặt đất" onmouseover="previewImage(this)" onmouseleave="resetGallery()" onfocus="previewImage(this)" onblur="resetGallery()">
+    </div>
+
+    <script>
+        // Hàm cập nhật ảnh lớn khi hover hoặc focus
+        function previewImage(element) {
+            const display = document.getElementById("gallery-display");
+            display.style.backgroundImage = "url('" + element.src + "')";
+            display.innerText = element.alt;
+        }
+
+        // Hàm đặt lại trạng thái ban đầu khi rời chuột hoặc hết focus
+        function resetGallery() {
+            const display = document.getElementById("gallery-display");
+            display.style.backgroundImage = "none";
+            display.innerText = "Hover hoặc Focus vào một bức ảnh bên dưới";
+        }
+
+        // Hàm onload để tự động thêm thuộc tính tabindex (Yêu cầu 8 & 9)
+        function initializeGallery() {
+            // a. Thêm console.log để xác nhận sự kiện kích hoạt thành công
+            console.log("Sự kiện onload đã kích hoạt thành công!");
+
+            // b. Vòng lặp duyệt qua từng ảnh có class 'thumbnail'
+            const images = document.querySelectorAll(".thumbnail");
+            
+            for (let i = 0; i < images.length; i++) {
+                // c. Thêm thuộc tính tabindex để có thể điều hướng bằng phím Tab
+                images[i].setAttribute("tabindex", "0");
+            }
+            
+            console.log("Đã thêm thuộc tính tabindex thành công cho " + images.length + " ảnh.");
+        }
+    </script>
+</body>
+</html>
